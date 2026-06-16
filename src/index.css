@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ivory: #FAFAF7;
+  --color-paper: #F4F2EC;
+  --color-ink: #0F0F0F;
+  --color-ink-soft: #2A2A28;
+  --color-mute: #6E6B62;
+  --color-line: #E6E2D8;
+  --color-line-strong: #D6D1C2;
+  --color-moss: #2D4F3A;
+  --color-moss-soft: #EEF2EE;
+  --color-rust: #9C4A2B;
+  --color-rust-soft: #FBEDE4;
+
+  --font-display: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --font-sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, "SF Mono", monospace;
+
+  --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out-strong: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html, body {
+    background: var(--color-ivory);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "cv11";
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-image:
+      radial-gradient(1200px 600px at 80% -10%, rgba(45, 79, 58, 0.06), transparent 60%),
+      radial-gradient(900px 500px at -10% 110%, rgba(156, 74, 43, 0.05), transparent 60%);
+    background-attachment: fixed;
+  }
+
+  * { border-color: var(--color-line); }
+
+  ::selection { background: var(--color-ink); color: var(--color-ivory); }
+
+  input, textarea, select, button { font: inherit; }
+
+  input:-webkit-autofill {
+    -webkit-text-fill-color: var(--color-ink);
+    -webkit-box-shadow: 0 0 0 1000px var(--color-ivory) inset;
+    transition: background-color 9999s ease-out 0s;
+  }
+}
+
+@layer utilities {
+  .grain::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.035;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+  .focus-ring {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(15, 15, 15, 0.08), inset 0 0 0 1px var(--color-ink);
+  }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
